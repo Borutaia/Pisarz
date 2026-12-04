@@ -1,0 +1,8 @@
+{
+  "appId": "com.pisarz.app",
+  "appName": "Pisarz",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}

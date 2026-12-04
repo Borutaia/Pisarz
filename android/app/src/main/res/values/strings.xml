@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pisarz</string>
+    <string name="title_activity_main">Pisarz</string>
+    <string name="package_name">com.pisarz.app</string>
+    <string name="custom_url_scheme">com.pisarz.app</string>
+</resources>
