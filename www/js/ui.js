@@ -325,7 +325,9 @@ function tablePicker() {
 function insertTab() {
   return [
     group('Strony', btn({ icon: 'pagebreak', label: 'Podział strony', cls: 'big', onClick: insertPageBreak })),
-    group('Tabele', dd({ icon: 'table', label: 'Tabela', cls: 'big' }, tablePicker)),
+    group('Tabele',
+      dd({ icon: 'table', label: 'Tabela', cls: 'big' }, tablePicker),
+      btn({ icon: 'table', label: 'Z Rachmistrza\n(.xlsx/.csv)', cls: 'big rachmistrz-accent', title: 'Wstaw tabelę z pliku Rachmistrza / Excela', onClick: () => $('#fileSheet').click() })),
     group('Ilustracje', btn({ icon: 'image', label: 'Obraz', cls: 'big', onClick: () => $('#fileImg').click() }), btn({ icon: 'camera', label: 'Aparat', cls: 'big', onClick: () => $('#fileCam').click() })),
     group('Linki', btn({ icon: 'link', label: 'Link', cls: 'big', onClick: () => linkDialog() })),
     group('Nagłówek i stopka', btn({ icon: 'hf', label: 'Nagłówek i stopka', cls: 'big', onClick: headerFooterDialog }),
@@ -403,6 +405,7 @@ function tableTab() {
       dd({ icon: 'border', label: 'Obramowanie', cls: 'big' }, () => menu([{ label: 'Wszystkie krawędzie', fn: () => tableBorders(true) }, { label: 'Bez obramowania', fn: () => tableBorders(false) }])),
       dd({ icon: 'valign', label: 'Wyrównanie', cls: 'big' }, () => menu([{ label: 'Do góry', fn: () => tableVAlign('top') }, { label: 'Do środka', fn: () => tableVAlign('middle') }, { label: 'Do dołu', fn: () => tableVAlign('bottom') }]))),
     group('Rozmiar', btn({ icon: 'eq', label: 'Równe kolumny', cls: 'big', onClick: tableEqualCols }), btn({ icon: 'fitw', label: 'Pełna szerokość', cls: 'big', onClick: tableFitPage }), btn({ icon: 'trash', label: 'Usuń tabelę', cls: 'big', onClick: tableDelete })),
+    group('Rachmistrz', btn({ icon: 'table', label: 'Edytuj w\nRachmistrzu', cls: 'big rachmistrz-accent', title: 'Wyślij tę tabelę do Rachmistrza (formuły, sortowanie, wykresy)', onClick: sendCurrentTableToRachmistrz })),
   ];
 }
 function imageTab() {
@@ -577,6 +580,7 @@ async function openFileObj(file) {
     let html, set = defaultSettings();
     if (ext === 'docx') { const r = await importDocx(await file.arrayBuffer()); html = r.html; set = r.set; }
     else if (ext === 'pdf') { const r = await importPdf(await file.arrayBuffer(), name); if (!r) return; html = r.html; set = r.set; }
+    else if (ext === 'xlsx' || ext === 'csv' || ext === 'tsv') { html = sanitizeHTML(await spreadsheetToHtml(file)); }
     else if (ext === 'html' || ext === 'htm') html = sanitizeHTML(await file.text());
     else if (ext === 'doc') { toast('Starszy format .doc nie jest obsługiwany – zapisz plik jako .docx'); return; }
     else html = (await file.text()).split(/\r?\n/).map(l => '<p>' + (escHtml(l) || '<br>') + '</p>').join('');
