@@ -20,7 +20,9 @@ function buildChrome() {
   const redo = btn({ icon: 'redo', cls: 'tbi', title: 'Ponów (Ctrl+Y)', id: 'btnRedo', onClick: () => { focusEditor(); Hist.redo(); } });
   q.append(btn({ icon: 'save', cls: 'tbi', title: 'Zapisz (Ctrl+S)', onClick: () => saveNow(true) }), undo, redo);
   const r = $('#tbRight');
-  r.append(btn({ icon: 'search', cls: 'tbi', title: 'Znajdź (Ctrl+F)', onClick: () => findToggle($('#findBar').hidden, false) }),
+  const suiteBtn = h('button', { type: 'button', class: 'suite-pill', title: 'Przełącz do aplikacji Rachmistrz (arkusze kalkulacyjne)', onclick: openRachmistrzApp }, h('span', { class: 'dot' }), 'Rachmistrz');
+  r.append(suiteBtn,
+    btn({ icon: 'search', cls: 'tbi', title: 'Znajdź (Ctrl+F)', onClick: () => findToggle($('#findBar').hidden, false) }),
     btn({ icon: 'print', cls: 'tbi', title: 'Drukuj / PDF (Ctrl+P)', onClick: printDoc }));
   $('#btnFile').addEventListener('click', () => openBackstage('home'));
 
@@ -48,6 +50,7 @@ function buildChrome() {
 
   // pliki
   $('#fileOpen').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) openFileObj(f); });
+  $('#fileSheet') && $('#fileSheet').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) insertSpreadsheetFile(f); });
   const imgIn = e => { const fs = Array.from(e.target.files); e.target.value = ''; (async () => { for (const f of fs) await insertImageFile(f); })(); };
   $('#fileImg').addEventListener('change', imgIn); $('#fileCam').addEventListener('change', imgIn);
 }
@@ -191,7 +194,7 @@ function bindEditor() {
 
   new ResizeObserver(() => applyZoom()).observe(W.paper);
   window.addEventListener('resize', () => { positionImgBox(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(false); else dailyRefresh(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(false); else { dailyRefresh(); checkPendingSuiteInbox(); } });
   // pola daty i nagłówki aktualizują się same po zmianie dnia
   let lastDay = new Date().toDateString();
   function dailyRefresh() {
@@ -220,6 +223,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     saveNow(false);
   }
   Hist.updateUI();
+  checkPendingSuiteInbox();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => schedulePaginate(true));
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform())) navigator.serviceWorker.register('sw.js').catch(() => { });
   window.addEventListener('resize', () => { clearTimeout(W.rsT); W.rsT = setTimeout(() => { if (!W.userZoomed) fitWidth(); }, 200); });

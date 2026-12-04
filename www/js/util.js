@@ -219,7 +219,7 @@ const Hist = {
 /* ---------- sanityzacja wklejanego / importowanego HTML ---------- */
 const OK_TAGS = new Set('P DIV SPAN B STRONG I EM U S STRIKE DEL SUB SUP BR A UL OL LI TABLE THEAD TBODY TFOOT TR TD TH COLGROUP COL H1 H2 H3 H4 H5 H6 IMG BLOCKQUOTE PRE CODE HR'.split(' '));
 const DROP_TAGS = new Set('SCRIPT STYLE META LINK TITLE HEAD XML SVG IFRAME OBJECT EMBED NOSCRIPT FORM INPUT BUTTON SELECT TEXTAREA CANVAS VIDEO AUDIO'.split(' '));
-const OK_STYLE = ['font-weight', 'font-style', 'text-decoration-line', 'color', 'background-color', 'font-size', 'font-family', 'text-align', 'line-height', 'margin-left', 'margin-top', 'margin-bottom', 'text-indent', 'vertical-align', 'list-style-type', 'width', 'height', 'float', 'vertical-align'];
+const OK_STYLE = ['font-weight', 'font-style', 'text-decoration-line', 'color', 'background-color', 'font-size', 'font-family', 'text-align', 'line-height', 'margin-left', 'margin-top', 'margin-bottom', 'text-indent', 'vertical-align', 'list-style-type', 'width', 'height', 'float', 'padding', 'border', 'border-top', 'border-right', 'border-bottom', 'border-left', 'border-collapse'];
 const OK_CLASS = /^(st-[a-z]+|toc(-[a-z0-9]+)?|page-break|tbl|nb|datefld|tab)$/;
 const BLOCKISH = new Set('P DIV UL OL LI TABLE THEAD TBODY TFOOT TR TD TH H1 H2 H3 H4 H5 H6 BLOCKQUOTE PRE HR'.split(' '));
 
@@ -259,6 +259,7 @@ function sanitizeNode(node, inPre) {
     const cs = c.getAttribute('colspan'), rs = c.getAttribute('rowspan');
     const cls = (c.getAttribute('class') || '').split(/\s+/).filter(x => OK_CLASS.test(x)).join(' ');
     const wid = c.getAttribute('width');
+    const suiteId = t === 'TABLE' ? c.getAttribute('data-suite-id') : null;
     const dfmt = /\bdatefld\b/.test(cls) && t === 'SPAN' ? (DATE_FMTS[c.getAttribute('data-fmt')] ? c.getAttribute('data-fmt') : 'long') : null;
     const isTab = /\btab\b/.test(cls) && t === 'SPAN';
     const dtabs = BLOCKISH.has(t) && /^\d+:[lcr](,\d+:[lcr])*$/.test(c.getAttribute('data-tabs') || '') ? c.getAttribute('data-tabs') : null;
@@ -267,6 +268,7 @@ function sanitizeNode(node, inPre) {
     if (t === 'IMG' && wid && !style.some(s => s.startsWith('width'))) style.push('width:' + (/%$/.test(wid) ? wid : parseInt(wid) + 'px'));
     if (style.length) c.setAttribute('style', style.join(';'));
     if (cls) c.setAttribute('class', cls);
+    if (suiteId && /^[a-zA-Z0-9_-]{1,64}$/.test(suiteId)) c.setAttribute('data-suite-id', suiteId);
     if (/\bpage-break\b/.test(cls)) c.setAttribute('contenteditable', 'false');
     if (dtabs) c.setAttribute('data-tabs', dtabs);
     if (t === 'A' && href && !/^\s*javascript:/i.test(href)) { c.setAttribute('href', href); }
@@ -332,6 +334,11 @@ function blobToBase64(blob) {
 async function saveFile(blob, name) {
   const cap = window.Capacitor;
   try {
+    if (window.AndroidFiles && typeof window.AndroidFiles.saveAndShare === 'function') {
+      const data = await blobToBase64(blob);
+      window.AndroidFiles.saveAndShare(name, blob.type || 'application/octet-stream', data);
+      return;
+    }
     if (cap && cap.isNativePlatform && cap.isNativePlatform()) {
       const FS = cap.registerPlugin('Filesystem'), Share = cap.registerPlugin('Share');
       const data = await blobToBase64(blob);
