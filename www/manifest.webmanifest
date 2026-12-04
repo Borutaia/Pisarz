@@ -1,0 +1,14 @@
+{
+  "name": "Pisarz – edytor dokumentów",
+  "short_name": "Pisarz",
+  "description": "Edytor dokumentów w stylu Worda na tablet",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2b579a",
+  "theme_color": "#2b579a",
+  "lang": "pl",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

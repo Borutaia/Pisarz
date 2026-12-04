@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#2b579a">
+<title>Pisarz</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="titlebar">
+    <button id="btnFile" class="filebtn" type="button">Plik</button>
+    <div id="qat"></div>
+    <input id="docTitle" type="text" spellcheck="false" aria-label="Nazwa dokumentu" value="Dokument1">
+    <span id="saveState"></span>
+    <div id="tbRight"></div>
+  </header>
+  <nav id="tabs"></nav>
+  <section id="ribbon"></section>
+  <div id="workspace">
+    <aside id="navPane" hidden>
+      <div class="navhead"><b>Nawigacja</b><button id="navClose" type="button" class="x" aria-label="Zamknij">✕</button></div>
+      <div id="navList"></div>
+    </aside>
+    <div id="scroller">
+      <div id="ruler"></div>
+      <div id="deskRow">
+        <div id="vruler"></div>
+        <div id="desk">
+          <div id="zoomwrap">
+            <div id="paper">
+              <div id="hdrFirst" class="pg-dc pg-hd"><span></span><span></span><span></span></div>
+              <div id="editor" contenteditable="true" spellcheck="true" autocapitalize="sentences" role="textbox" aria-multiline="true" aria-label="Treść dokumentu"></div>
+              <div id="ftrLast" class="pg-dc pg-ft"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="findBar" hidden>
+      <div class="frow">
+        <input id="findIn" type="search" placeholder="Znajdź…" autocomplete="off">
+        <span id="findCount"></span>
+        <button id="findPrev" type="button" class="fb" aria-label="Poprzedni">▲</button>
+        <button id="findNext" type="button" class="fb" aria-label="Następny">▼</button>
+        <button id="findClose" type="button" class="fb" aria-label="Zamknij">✕</button>
+      </div>
+      <div class="frow" id="replRow" hidden>
+        <input id="replIn" type="text" placeholder="Zamień na…" autocomplete="off">
+        <button id="replOne" type="button" class="bt sm">Zamień</button>
+        <button id="replAll" type="button" class="bt sm">Wszystkie</button>
+      </div>
+      <div class="frow opts">
+        <label><input id="optCase" type="checkbox"> Wielkość liter</label>
+        <label><input id="optWord" type="checkbox"> Całe wyrazy</label>
+      </div>
+    </div>
+  </div>
+  <footer id="statusbar"></footer>
+</div>
+<div id="popup" hidden></div>
+<div id="overlay" hidden></div>
+<div id="toast" role="status"></div>
+<div id="printRoot"></div>
+<input type="file" id="fileOpen" hidden accept=".docx,.pdf,.html,.htm,.txt,.md,application/pdf,text/plain,text/html,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+<input type="file" id="fileImg" hidden accept="image/*" multiple>
+<input type="file" id="fileCam" hidden accept="image/*" capture="environment">
+<script src="vendor/pdfjs/pdf.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/commands.js"></script>
+<script src="js/docx.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
