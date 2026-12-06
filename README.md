@@ -5,32 +5,15 @@ wstążka z kartami, tabele, listy, style, obrazy, nagłówki/stopki, spis treś
 odczyt i zapis plików **.docx**. Dokumenty zapisują się same w pamięci aplikacji.
 
 Cała aplikacja to zwykłe pliki w folderze `www/` (HTML + JS + CSS, bez zewnętrznych bibliotek).
-Do zrobienia APK służy Capacitor, który pakuje ten folder w aplikację Androida.
+Projekt Androida korzysta z WebView i pakuje te pliki do aplikacji.
 
-## Jak zrobić plik APK (jednorazowa instalacja narzędzi)
+## Budowanie APK
 
-1. Zainstaluj **Node.js LTS** (https://nodejs.org) i **Android Studio** (https://developer.android.com/studio).
-   Android Studio samo pobierze Android SDK i JDK.
-2. W tym folderze uruchom w terminalu:
+Uruchom `zbuduj.bat` z katalogu Pisarza. Skrypt kopiuje pliki z `www/` do projektu Androida, używa JDK i Android SDK z wspólnego folderu `Tools/` i zapisuje APK w `APK/Pisarz.apk`.
 
-```
-npm install
-npx cap add android
-copy android-patch\MainActivity.java android\app\src\main\java\com\pisarz\app\MainActivity.java
-npx cap sync android
-```
+Przy samodzielnym budowaniu potrzebujesz JDK 17 i Android SDK z platformą API 34. Ustaw `JAVA_HOME` i `ANDROID_HOME`, skopiuj zawartość `www/` do `android/app/src/main/assets/public/`, a następnie z katalogu `android/` uruchom `gradlew.bat assembleDebug` na Windows albo `./gradlew assembleDebug` na Linuksie lub macOS. Gradle zapisze APK w `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-3. Zbuduj APK, jedną z dróg:
-   - `npx cap open android` → w Android Studio: **Build → Build Bundle(s) / APK(s) → Build APK(s)**, albo
-   - w terminalu: `cd android` i `gradlew assembleDebug`.
-4. Gotowy plik: `android\app\build\outputs\apk\debug\app-debug.apk`. Wyślij go na tablet i zainstaluj
-   (trzeba zezwolić na instalację z nieznanych źródeł). Do uruchomienia bezpośrednio na tablecie
-   podłączonym kablem: `npx cap run android`.
-
-Po każdej zmianie w `www/` uruchom `npx cap sync android` i zbuduj ponownie.
-
-Do publikacji w Google Play potrzebny jest podpisany plik AAB (Android Studio: Build → Generate Signed Bundle)
-oraz własna ikona (Android Studio: File → New → Image Asset; szkic ikony jest w `www/icons/icon.svg`).
+Do publikacji w Google Play utwórz podpisany plik AAB w Android Studio.
 
 ## Szybki test bez APK
 
