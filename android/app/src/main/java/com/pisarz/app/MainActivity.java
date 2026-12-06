@@ -70,6 +70,10 @@ public class MainActivity extends AppCompatActivity {
         webView = new WebView(this);
         setContentView(webView);
 
+        // jasny pasek stanu z ciemnymi ikonami (motyw „Atelier”)
+        getWindow().setStatusBarColor(android.graphics.Color.parseColor("#F5F2EC"));
+        androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(true);
+
         WebSettings ws = webView.getSettings();
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);

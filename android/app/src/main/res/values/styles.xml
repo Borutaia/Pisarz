@@ -5,7 +5,7 @@
     <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
         <!-- Customize your theme here. -->
         <item name="colorPrimary">#2b579a</item>
-        <item name="colorPrimaryDark">#1f3f72</item>
+        <item name="colorPrimaryDark">#F5F2EC</item>
         <item name="colorAccent">#2b579a</item>
     </style>
 
@@ -13,7 +13,7 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="colorPrimary">#2b579a</item>
-        <item name="colorPrimaryDark">#1f3f72</item>
-        <item name="android:statusBarColor">#1f3f72</item>
+        <item name="colorPrimaryDark">#F5F2EC</item>
+        <item name="android:statusBarColor">#F5F2EC</item>
     </style>
 </resources>
